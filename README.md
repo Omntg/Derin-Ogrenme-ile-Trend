@@ -15,7 +15,7 @@ Eğitim hattı Excel verisini 60 günlük pencerelere ayırır. Dört Conv1D kol
 - [features_labeled.xlsx](features_labeled.xlsx) hisse, tarih, teknik göstergeler ve ikili trend etiketi içerir. Model bir önceki 60 işlem gününden 18 öznitelik alır.
 - Girdiler EMA, Kalman, KAMA ve fiyat/hacim/XU100 olmak üzere dört gruba ayrılır. Her grup ayrı Conv1D katmanlarından geçer. Birleştirilen diziler LSTM katmanlarına verilir. Modelde L2 düzenlileştirmesi kullanılır.
 - [Eğitim not defteri](model_with_L2.ipynb), her hissenin satırlarını %70 eğitim, %15 doğrulama ve %15 test olarak ayırır. Ölçekleyicileri eğitim bölümüne uyarlar ve ayrılan test bölümünde karışıklık matrisini gösterir.
-- [API](main.py) seçilen hissenin verilerinden aynı genişlikte pencereler oluşturur. Arka arkaya gelen aynı tahminleri teke indirir. [Plotly arayüzü](index.html) böylece yön değişimlerini işaretler.
+- [API](main.py) seçilen hissenin verilerinden aynı genişlikte pencereler oluşturur. Arka arkaya gelen aynı tahminleri teke indirir. [Plotly arayüzü](templates/index.html) böylece yön değişimlerini işaretler.
 
 ## Eğitim ve test çıktıları
 
@@ -25,11 +25,15 @@ Aşağıdaki grafikler [eğitim not defterindeki](model_with_L2.ipynb) kayıtlı
 | --- | --- |
 | ![Epoch başına eğitim ve doğrulama kaybı](docs/egitim-kaybi.png) | ![Test ROC eğrisi, AUC 0,840](docs/roc-egrisi.png) |
 
+## Klasör yapısı
+
+`templates/` web şablonunu, `docs/` eğitim grafiklerini içerir. API giriş noktası `main.py` ve eğitim not defteri kök dizindedir.
+
 ## Çalıştırma
 
 1. TensorFlow/Keras, pandas, NumPy, openpyxl, scikit-learn, joblib ve matplotlib kurulu bir Jupyter ortamında [model_with_L2.ipynb](model_with_L2.ipynb) dosyasını repo kökünden çalıştırın.
 2. Not defterinin ürettiği `best_trend_model_reg.h5` ile `scaler_ema.pkl`, `scaler_kalman.pkl`, `scaler_kama.pkl` ve `scaler_hlcv.pkl` dosyalarını repo köküne yerleştirin. Web uygulaması bunları başlangıçta yükler.
-3. `index.html` dosyasını `templates/index.html` yoluna kopyalayın. Sunucuyu başlattıktan sonra `http://127.0.0.1:8000` adresinden hisseyi seçin.
+3. Uygulama `templates/index.html` şablonunu kullanır. Sunucuyu başlattıktan sonra `http://127.0.0.1:8000` adresinden hisseyi seçin.
 
 ```bash
 python -m pip install fastapi uvicorn jinja2 python-multipart
