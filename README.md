@@ -17,6 +17,14 @@ Eğitim hattı Excel verisini 60 günlük pencerelere ayırır. Dört Conv1D kol
 - [Eğitim not defteri](model_with_L2.ipynb), her hissenin satırlarını %70 eğitim, %15 doğrulama ve %15 test olarak ayırır. Ölçekleyicileri eğitim bölümüne uyarlar ve ayrılan test bölümünde karışıklık matrisini gösterir.
 - [API](main.py) seçilen hissenin verilerinden aynı genişlikte pencereler oluşturur. Arka arkaya gelen aynı tahminleri teke indirir. [Plotly arayüzü](index.html) böylece yön değişimlerini işaretler.
 
+## Eğitim ve test çıktıları
+
+Aşağıdaki grafikler [eğitim not defterindeki](model_with_L2.ipynb) kayıtlı çalıştırmadan alınmıştır. Solda eğitim ve doğrulama kaybı, sağda ayrılan test bölümünün ROC eğrisi var. ROC AUC değeri bu çalıştırmada **0,840** olarak kaydedilmiş.
+
+| Eğitim ve doğrulama kaybı | Test ROC eğrisi |
+| --- | --- |
+| ![Epoch başına eğitim ve doğrulama kaybı](docs/egitim-kaybi.png) | ![Test ROC eğrisi, AUC 0,840](docs/roc-egrisi.png) |
+
 ## Çalıştırma
 
 1. TensorFlow/Keras, pandas, NumPy, openpyxl, scikit-learn, joblib ve matplotlib kurulu bir Jupyter ortamında [model_with_L2.ipynb](model_with_L2.ipynb) dosyasını repo kökünden çalıştırın.
