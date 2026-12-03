@@ -1,6 +1,14 @@
 # Derin Öğrenme ile Hisse Trendi Sınıflandırma
 
-Hisse senetlerinin geçmiş göstergelerinden yükseliş ve düşüş sınıfları üreten bir CNN–LSTM deneyi. Eğitim Jupyter not defterinde yürütülür. FastAPI ve Plotly ile hazırlanan web arayüzü, tahmin edilen yön değişimlerini fiyat grafiğinde gösterir.
+| Başlık | Açıklama |
+| --- | --- |
+| **Projenin amacı** | Geçmiş fiyat ve gösterge dizilerinden ikili hisse trendi sınıflandırmasını araştırmak. |
+| **Ne yapar?** | 60 işlem günlük veriyle yükseliş ve düşüş tahmini üretir, yön değişimlerini fiyat grafiğinde işaretler. |
+| **Kullanılan teknolojiler** | Python, Jupyter, TensorFlow/Keras, pandas, NumPy, scikit-learn, FastAPI, Jinja2, Plotly |
+
+## Mimari
+
+Eğitim hattı Excel verisini 60 günlük pencerelere ayırır. Dört Conv1D kolunun çıktısı birleşip LSTM katmanlarına girer. Tahmin hattında FastAPI kayıtlı modeli ve ölçekleyicileri yükler, Plotly’ye grafik verisini sağlar.
 
 ## Model ve veri
 
