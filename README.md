@@ -17,6 +17,16 @@ flowchart LR
 
 Model, EMA, Kalman, KAMA ve fiyat/hacim/XU100 özelliklerini ayrı kollarda işler. API, ardışık aynı sınıfları eleyerek grafikte yönün değiştiği noktaları gösterir.
 
+## Eğitim ve tahmin ne zaman çalışır?
+
+| Aşama | Tetikleyici ve çıktı |
+| :--- | :--- |
+| Eğitim ve test | Jupyter not defteri çalıştırıldığında etiketli Excel verisi işlenir. Model ve ölçekleyiciler kaydedilir, ayrılan test bölümünün sınıflandırma sonuçları çizilir. |
+| API başlangıcı | FastAPI başlatıldığında Keras modeli, ölçekleyiciler ve hisse verisi belleğe alınır. |
+| Web tahmini | Hisse seçildikten sonra `/plot-data/{ticker}` isteği, o hissenin mevcut tarihsel verisini 60 seanslık pencerelerle puanlar. Grafik, fiyat serisini ve modelin yön değiştirdiği noktaları birlikte gösterir. |
+
+Modelin hedefi, etiketli veri tablosundaki sıradaki trend sınıfıdır. Bu düzen, belirli bir seans sayısı kadar erken sinyal üreten diğer portföy projelerinden farklı bir deney tasarımıdır.
+
 ## Model ve veri
 
 - [features_labeled.xlsx](features_labeled.xlsx) hisse, tarih, teknik göstergeler ve ikili trend etiketi içerir. Model bir önceki 60 işlem gününden 18 öznitelik alır.
