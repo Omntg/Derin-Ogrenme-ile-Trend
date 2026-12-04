@@ -1,14 +1,21 @@
 # Derin Öğrenme ile Hisse Trendi Sınıflandırma
 
-| Başlık | Açıklama |
-| --- | --- |
-| **Projenin amacı** | Geçmiş fiyat ve gösterge dizilerinden ikili hisse trendi sınıflandırmasını araştırmak. |
-| **Ne yapar?** | 60 işlem günlük veriyle yükseliş ve düşüş tahmini üretir, yön değişimlerini fiyat grafiğinde işaretler. |
-| **Kullanılan teknolojiler** | Python, Jupyter, TensorFlow/Keras, pandas, NumPy, scikit-learn, FastAPI, Jinja2, Plotly |
+Geçmiş fiyat ve gösterge dizilerinden hisse trendini sınıflandıran CNN–LSTM deneyi. Not defteri modeli eğitir ve test eder. FastAPI uygulaması hisse bazında yön değişimlerini fiyat grafiğinde gösterir.
+
+**Teknolojiler** · Python · Jupyter · TensorFlow/Keras · scikit-learn · FastAPI · Jinja2 · Plotly
 
 ## Mimari
 
-Eğitim hattı Excel verisini 60 günlük pencerelere ayırır. Dört Conv1D kolunun çıktısı birleşip LSTM katmanlarına girer. Tahmin hattında FastAPI kayıtlı modeli ve ölçekleyicileri yükler, Plotly’ye grafik verisini sağlar.
+```mermaid
+flowchart LR
+    excel["Etiketli hisse verisi"] --> windows["60 işlem günlük pencereler"]
+    windows --> cnn["Dört Conv1D kolu"]
+    cnn --> lstm["LSTM · yön sınıflandırması"]
+    lstm --> api["FastAPI · tahmin verisi"]
+    api --> chart["Plotly · fiyat ve yön değişimi"]
+```
+
+Model, EMA, Kalman, KAMA ve fiyat/hacim/XU100 özelliklerini ayrı kollarda işler. API, ardışık aynı sınıfları eleyerek grafikte yönün değiştiği noktaları gösterir.
 
 ## Model ve veri
 
